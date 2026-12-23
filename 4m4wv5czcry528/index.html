@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Dinleme</title>
+<style>
+@font-face{font-family:Kuran;src:url(kuran.ttf);font-display:swap}
+:root{color-scheme:light dark;--z:#f4f6f3;--k:#fff;--y:#1d2a24;--s:#53615a;--c:#cbd5cd;--a:#17634a;--ay:#fff;--v:#f7dc8c;--vy:#2b2205;--h:#a3331f}
+@media(prefers-color-scheme:dark){:root{--z:#141a17;--k:#1e2622;--y:#e8eee9;--s:#a9b7ae;--c:#3f4d45;--a:#5cc09a;--ay:#0c1f17;--v:#8a6a12;--vy:#fff6da;--h:#f08c78}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--z);color:var(--y);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+h1{font-size:1.35rem;line-height:1.3;margin:8px 0 10px}
+p{margin:0 0 10px}
+.s{color:var(--s);font-size:.95rem}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--a);margin:6px 0 8px;display:block}
+#metin{font-family:Kuran,serif;direction:rtl;text-align:center;font-size:clamp(1.75rem,8vw,2.6rem);line-height:1.95;margin:auto 0;padding:4px 0;overflow-wrap:break-word}
+#metin.uzun{font-size:clamp(1.5rem,6.6vw,2.1rem)}
+#metin span{padding:.1em .16em;border-radius:.2em}
+#metin .v{background:var(--v);color:var(--vy)}
+button,.dug{font:inherit;color:var(--y);background:var(--k);border:1px solid var(--c);border-radius:12px;min-height:54px;padding:6px 10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{border-color:var(--a)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button[aria-pressed=true],.ana{background:var(--a);color:var(--ay);border-color:var(--a);font-weight:600}
+button:disabled{opacity:.42;cursor:default}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ses{grid-template-columns:2fr 1fr;margin-top:4px}
+.ses button{min-height:62px}
+.tam{grid-column:1/-1}
+#cevap button{min-height:60px}
+.yalin{background:none;border-color:transparent;color:var(--s);min-height:46px;text-decoration:underline;text-underline-offset:3px}
+.sec{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sec button{min-height:48px;padding:6px 14px}
+#bildir{min-height:1.5em;color:var(--s);margin:8px 0 0;font-size:.95rem}
+#bildir.u{color:var(--h);font-weight:600}
+.kutu{background:var(--k);border:1px solid var(--c);border-radius:12px;padding:12px 14px;margin:10px 0}
+ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin:.45em 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+input,textarea{font:inherit;font-size:16px;width:100%;color:var(--y);background:var(--k);border:1px solid var(--c);border-radius:10px;padding:12px}
+textarea{font:14px/1.4 ui-monospace,Consolas,monospace;height:120px;resize:vertical}
+label{display:block;margin:10px 0 4px;font-weight:600}
+.genis{width:100%;margin-top:8px}
+footer{color:var(--s);font-size:.82rem;line-height:1.45;margin-top:18px}a{color:inherit}
+[hidden]{display:none!important}
+</style></head><body><main>
+<section id="bos"><p id="bosyazi"></p></section>
+<section id="giris" hidden></section>
+<section id="oyna" hidden style="flex:1;display:flex;flex-direction:column">
+ <div class="ust"><strong id="no"></strong><span class="s" id="yer"></span><button class="yalin" id="yardim">Yardım</button></div>
+ <progress id="cubuk" max="100" value="0" aria-label="İlerleme"></progress>
+ <div id="metin" lang="ar"></div>
+ <p id="bildir" role="status"></p>
+ <div class="ikili ses"><button id="cal" class="ana">Dinle</button><button id="yavas">Yavaş</button></div>
+ <div class="ikili" id="cevap"><button data-c="1">Doğru</button><button data-c="5">Hata</button><button class="tam" data-c="2">Yanlış okudu, düzeltti</button><button data-c="3">Emin değilim</button><button data-c="4">Ses bozuk</button></div>
+ <div id="ayr" class="kutu" hidden>
+  <div class="s">Hata nerede? (isteğe bağlı)</div><div class="sec" id="nerede"><button data-y="1">Sarı kelimede</button><button data-y="2">Yanındaki kelimede</button><button data-y="3">İkisinde de</button></div>
+  <div class="s">Türü (isteğe bağlı)</div><div class="sec" id="tur"><button data-t="1">Kelime atladı</button><button data-t="2">Fazla kelime ekledi</button><button data-t="3">Başka kelime</button><button data-t="4">Harf</button><button data-t="5">Hareke</button><button data-t="6">Med / uzatma</button><button data-t="7">Diğer</button></div>
+  <div class="ikili" style="margin:0"><button id="vazgec">Cevabı değiştir</button><button id="devam" class="ana">Devam</button></div>
+ </div>
+ <div class="ust" id="altsira"><button class="yalin" id="geri">Önceki</button><button class="yalin" id="ileri">Sonraki</button><button class="yalin" id="bitir">Gönder</button></div>
+</section>
+<section id="son" hidden>
+ <h1 id="sonbas"></h1><p id="sonyazi"></p>
+ <label for="ad">Adınız ya da rumuzunuz (isteğe bağlı)</label><input id="ad" maxlength="24" autocomplete="off">
+ <button class="ana genis" id="wa">Cevapları WhatsApp'tan gönder</button>
+ <p class="s" style="margin-top:8px">Kime göndereceğinizi siz seçersiniz. Bu sayfa hiçbir yere kendiliğinden bilgi göndermez.</p>
+ <button class="genis" id="kopya">Kodu kopyala</button><button class="genis" id="indir" hidden>Dosyaya kaydet</button>
+ <label for="kod">Gönderilecek metin</label><textarea id="kod" readonly></textarea>
+ <p id="sonbil" role="status" class="s"></p>
+ <button class="genis" id="eksik">Cevapsız kesitlere dön</button><button class="genis" id="don">Kesitlere dön</button>
+</section>
+<footer id="alt" hidden></footer>
+</main>
+<script>
+"use strict";
+const YEREL=/*__YEREL__*/null;
+const $=i=>document.getElementById(i),ses=new Audio();ses.preload="auto";
+const HARF="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZa";
+const KAYNAK={t:'Ses kesitleri: Tarteel (<a href="https://huggingface.co/datasets/tarteel-ai/tlog" rel="noreferrer">TLOG</a> ve <a href="https://archive.org/details/quran-speech-dataset" rel="noreferrer">Quran Speech Dataset</a>), <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" rel="noreferrer">CC BY 4.0</a>. Kayıtlardan kısa kesitler alındı, ses düzeyi ayarlandı ve yeniden sıkıştırıldı.',
+r:'Ses kesitleri: <a href="https://huggingface.co/datasets/RetaSy/quranic_audio_dataset" rel="noreferrer">Quranic Audio Dataset</a> (Raghad Salameh, Mohamad Al Mdfaa, Nursultan Askarbekuly, Manuel Mazzara), yazarların izniyle, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" rel="noreferrer">CC BY 4.0</a>. Birkaç kesit Tarteel\'den (<a href="https://huggingface.co/datasets/tarteel-ai/tlog" rel="noreferrer">TLOG</a>, <a href="https://archive.org/details/quran-speech-dataset" rel="noreferrer">Quran Speech Dataset</a>), CC BY 4.0. Kayıtlardan kısa kesitler alındı, ses düzeyi ayarlandı ve yeniden sıkıştırıldı.'};
+let B=null,KOD="",TABAN="",D={y:{},i:0,ad:""},duyuldu={},bellek=true;
+function goster(ad){for(const s of["bos","giris","oyna","son"])$(s).hidden=s!==ad;$("oyna").style.display=ad==="oyna"?"flex":"none";$("alt").hidden=ad==="bos"||ad==="oyna";scrollTo(0,0)}
+function bil(m,u){$("bildir").textContent=m||"";$("bildir").className=u?"u":""}
+function oku(){try{const x=JSON.parse(localStorage.getItem("d-"+KOD+B.s));if(x&&x.y)D=x}catch(e){}}
+function sakla(){try{localStorage.setItem("d-"+KOD+B.s,JSON.stringify(D));bellek=true}catch(e){bellek=false}return bellek}
+const biten=()=>B.k.reduce((a,_,i)=>a+(D.y[i]?1:0),0);
+/* ses: sıradaki kesitler önceden, birer birer indirilir */
+const hazir={};
+function adres(k){return k.s.startsWith("data:")?k.s:hazir[k.s]||TABAN+k.s}
+async function getir(k){if(!k||k.s.startsWith("data:")||hazir[k.s])return;hazir[k.s]="";
+ try{const r=await fetch(TABAN+k.s);if(!r.ok)throw 0;hazir[k.s]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"audio/mpeg"}))}catch(e){delete hazir[k.s]}}
+async function onden(){const l=B.k,i=D.i;for(let j=i;j<Math.min(l.length,i+4);j++)await getir(l[j]);
+ for(let j=0;j<i-3;j++){const s=l[j].s;if(hazir[s]&&hazir[s]!==ses.src){URL.revokeObjectURL(hazir[s]);delete hazir[s]}}}
+function cal(h){const k=B.k[D.i],a=adres(k);if(ses.dataset.k!==k.s||ses.error){ses.src=a;ses.dataset.k=k.s}else{try{ses.currentTime=0}catch(e){}}
+ ses.defaultPlaybackRate=h;ses.playbackRate=h;ses.preservesPitch=true;ses.webkitPreservesPitch=true;bil("");
+ const p=ses.play();if(p)p.catch(e=>{if(e.name==="AbortError")return;if(e.name==="NotAllowedError")bil("Dinlemek için \"Dinle\" düğmesine dokunun.");else{delete ses.dataset.k;bil("Ses yüklenemedi. İnternetinizi kontrol edip yeniden \"Dinle\"ye dokunun.",true)}})}
+ses.addEventListener("playing",()=>{const k=B.k[D.i];if(k&&ses.dataset.k===k.s&&!duyuldu[k.s]){duyuldu[k.s]=1;kilit()}});
+function kilit(){const k=B.k[D.i],a=duyuldu[k.s]||D.y[D.i];for(const b of $("cevap").children)b.disabled=!a}
+function basili(kap,ad,d){for(const b of $(kap).querySelectorAll("button"))b.setAttribute("aria-pressed",String(+b.dataset[ad]===d))}
+const cv=v=>v?(v<5?{c:v,y:0,t:0}:{c:5,y:(v-5)>>3,t:(v-5)&7}):{c:0,y:0,t:0};
+let hataAcik=false;
+const deger=()=>D.y[D.i]||0;
+function yaz(v){D.y[D.i]=v;if(!sakla())bil("Bu tarayıcı cevapları saklayamıyor. Kapatmadan önce \"Gönder\"e dokunun.",true)}
+function ciz(){const l=B.k,i=D.i,k=l[i],v=cv(deger());
+ $("no").textContent="Kesit "+(i+1)+" / "+l.length;$("yer").textContent=k.y;
+ const m=$("metin");m.textContent="";m.className=k.m.length>7?"uzun":"";k.m.forEach((w,j)=>{const s=document.createElement("span");s.textContent=w;if(j===k.h)s.className="v";m.append(s," ")});
+ $("cubuk").max=l.length;$("cubuk").value=biten();
+ basili("cevap","c",v.c);basili("nerede","y",v.y);basili("tur","t",v.t);
+ $("ayr").hidden=!hataAcik;$("cevap").hidden=hataAcik;
+ $("geri").disabled=i===0;$("ileri").disabled=i===l.length-1;kilit()}
+function git(i,c){D.i=Math.max(0,Math.min(B.k.length-1,i));hataAcik=false;ses.pause();sakla();ciz();if(c)cal(1);else bil("Önce \"Dinle\"ye dokunun.");onden()}
+function sonra(){if(biten()===B.k.length)return bitir();
+ let j=D.i+1;while(j<B.k.length&&D.y[j])j++;if(j>=B.k.length)j=B.k.findIndex((_,n)=>!D.y[n]);git(j,true)}
+$("cevap").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const c=+b.dataset.c;
+ if(c===5){if(deger()<5)yaz(5);hataAcik=true;ciz()}else{yaz(c);sonra()}};
+$("nerede").onclick=e=>{const b=e.target.closest("button");if(b){const v=cv(deger()),y=+b.dataset.y;yaz(5+(v.y===y?0:y)*8+v.t);ciz()}};
+$("tur").onclick=e=>{const b=e.target.closest("button");if(b){const v=cv(deger()),t=+b.dataset.t;yaz(5+v.y*8+(v.t===t?0:t));ciz()}};
+$("devam").onclick=()=>{hataAcik=false;sonra()};
+$("vazgec").onclick=()=>{hataAcik=false;delete D.y[D.i];sakla();ciz()};
+$("cal").onclick=()=>cal(1);$("yavas").onclick=()=>cal(.7);
+$("geri").onclick=()=>git(D.i-1,true);$("ileri").onclick=()=>git(D.i+1,true);$("bitir").onclick=()=>bitir();
+function basla(){goster("oyna");git(D.i,false)}
+function giris(){ses.pause();$("giris").innerHTML='<h1>'+(B.b||"Dinleme")+'</h1><p class="s">Harekeli Kur\'an okumayı ve hareke hatasını ayırt edebilenler için.</p>'+(B.not?'<p class="kutu">'+B.not+'</p>':'')+
+ '<ol><li>Kısa bir kesit dinleyin; sarı kelime doğru okunmuş mu, ona bakın.</li><li>Harf, hareke ya da kelime yanlış, eksik veya fazlaysa "Hata" deyin.</li><li>Hata yoksa "Doğru" deyin.</li><li>Okuyan yanlışını kendisi düzeltirse "Yanlış okudu, düzeltti" deyin.</li><li>Sarı işaret her kesitte var; orada hata olduğu anlamına gelmez.</li><li>Cevaplar telefonunuzda saklanır; ara verip aynı bağlantıdan sürdürebilirsiniz.</li></ol>'+
+ '<button class="ana genis" id="g1"></button>'+
+ '<details style="margin-top:10px"><summary>Ayrıntılı kurallar</summary><ul><li>Kalın harfin ince, ince harfin kalın okunması da hatadır.</li><li>Hata saymayın: makam, hız, ses kalitesi, durunca son harekenin düşmesi, kelimeyi yanlışsız tekrar etme.</li><li>Kesitin en başında ve sonunda komşu kelimelerden ses gelebilir; onları saymayın.</li><li>Duydunuz ama karar veremediyseniz "Emin değilim", gürültüden anlaşılmıyorsa "Ses bozuk" deyin.</li><li>Bitince ya da yarıda bırakınca "Gönder"e dokunun; kime göndereceğinizi siz seçersiniz.</li></ul></details>';
+ const g1=$("g1");g1.textContent=biten()?"Sürdür ("+biten()+" / "+B.k.length+")":"Bölüme başla";g1.onclick=basla;
+ goster("giris")}
+$("yardim").onclick=()=>{hataAcik=false;giris()};
+/* gönderme */
+const crc=s=>{let c=~0;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i);for(let j=0;j<8;j++)c=c>>>1^(c&1?0xEDB88320:0)}return((~c)>>>0).toString(16).padStart(8,"0")};
+function metin(){const ad=$("ad").value.trim().slice(0,24),h=Array.from(new TextEncoder().encode(ad)).map(x=>x.toString(16).padStart(2,"0")).join("")||"0";
+ const g="HD1-"+KOD+"-"+B.s+"-"+h+"-"+B.k.map((_,i)=>HARF[D.y[i]||0]).join("");
+ return(B.b||"Dinleme")+": "+biten()+" / "+B.k.length+" cevap"+(ad?" ("+ad+")":"")+"\n[["+g+"-"+crc(g)+"]]"}
+function bitir(){ses.pause();const b=biten(),n=B.k.length;$("sonbas").textContent=b===n?"Bölüm bitti, teşekkürler":"Şimdiye kadarki cevaplarınız";
+ $("sonyazi").textContent=b===n?"Son adım: cevaplarınızı gönderin.":b+" / "+n+" kesit cevaplandı. Yarım da gönderebilirsiniz; sürdürürseniz sonra yeniden gönderin.";
+ $("ad").value=D.ad||"";$("kod").value=metin();$("eksik").hidden=b===n;$("don").hidden=b!==n;$("sonbil").textContent="";goster("son")}
+$("ad").oninput=()=>{D.ad=$("ad").value;sakla();$("kod").value=metin()};
+$("wa").onclick=async()=>{const t=metin();if(navigator.share&&!YEREL){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
+ location.href="https://wa.me/?text="+encodeURIComponent(t)};
+$("kopya").onclick=async()=>{const t=metin();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const k=$("kod");k.value=t;k.focus();k.select();k.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(x){}}
+ $("sonbil").textContent=ok?"Kopyalandı. Mesajınıza yapıştırıp gönderin.":"Kopyalanamadı. Yukarıdaki metni basılı tutup kopyalayın."};
+$("indir").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([metin()],{type:"text/plain"}));a.download="cevap-"+KOD+".txt";a.click();$("sonbil").textContent="Dosya İndirilenler'e kaydedildi."};
+$("eksik").onclick=()=>{goster("oyna");git(B.k.findIndex((_,i)=>!D.y[i]),false)};$("don").onclick=()=>{goster("oyna");git(0,false)};
+document.addEventListener("keydown",e=>{if($("oyna").hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===" "){e.preventDefault();cal(1)}else if(e.key==="y")cal(.7);
+ else if("12345".includes(e.key)&&!hataAcik)$("cevap").children[+e.key-1].click();else if(e.key==="Enter"&&hataAcik){e.preventDefault();$("devam").click()}});
+document.addEventListener("keyup",e=>{if(e.key===" "&&!$("oyna").hidden)e.preventDefault()});
+addEventListener("hashchange",()=>location.reload());
+function yok(m){$("bosyazi").textContent=m;goster("bos")}
+(async()=>{if(YEREL){B=YEREL;KOD=B.kod}else{KOD=location.hash.slice(1).toLowerCase();if(!/^[a-z0-9]{8}$/.test(KOD))return yok("");TABAN=KOD+"/";
+  let r;try{r=await fetch(TABAN+"l.json")}catch(e){return yok("Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.")}
+  if(!r.ok)return yok("");try{B=await r.json()}catch(e){return yok("")}}
+ $("alt").innerHTML=(KAYNAK[B.t]||"")+' Yazı tipi: Scheherazade New (SIL OFL).';if(YEREL)$("indir").hidden=false;oku();giris()})();
+</script></body></html>
